@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import sys
+from pathlib import Path
 
 from .generator import (
     PAPER_BLOCKS, PAPER_SIZES, PAPER_TIME_DISTS, InstanceParams, generate_dataset, generate_instance,
@@ -139,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
                            a.feature_os, inter_share=a.inter_share, alpha=a.alpha,
                            periods_per_sp=a.periods_per_sp)
         inst = generate_nrps(fp, a.seed)
+        Path(a.output).parent.mkdir(parents=True, exist_ok=True)
         inst.write(a.output)
         ctrl = [x.critical_path_fast for x in inst.features if x.controlled]
         print(json.dumps({"file": a.output, "tasks": inst.n, "features": len(inst.features),

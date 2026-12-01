@@ -1,6 +1,7 @@
-# Instalação: pip install -r requirements.txt
--e .                 # o próprio salbpgen (só biblioteca padrão)
-streamlit>=1.35      # viewer.py
-pandas>=2.0          # viewer.py e gerar_instancias.ipynb
-jupyter>=1.0         # gerar_instancias.ipynb
-pytest>=7.0          # testes
+# Instalação completa: pip install -r requirements.txt
+# (equivale a: pip install -e ".[dev,app,notebook]")
+-e .                 # o pacote salbpgen (só biblioteca padrão)
+streamlit>=1.35      # app/viewer.py
+pandas>=2.0          # app/viewer.py e notebooks/gerar_instancias.ipynb
+jupyter>=1.0         # notebooks/gerar_instancias.ipynb
+pytest>=7.0          # testes (tests/)
