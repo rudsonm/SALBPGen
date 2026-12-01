@@ -1,4 +1,4 @@
-"""Visualizador de instâncias NRP-S: ``streamlit run viewer.py [-- pasta]``.
+"""Visualizador de instâncias NRP-S: ``streamlit run app/viewer.py [-- pasta]`` (a partir da raiz do repositório).
 
 Lista os arquivos ``.nrp`` da pasta (padrão: ``instances``) com os parâmetros
 do ``.json`` gerado por ``salbpgen nrps``. Ao selecionar uma instância, mostra

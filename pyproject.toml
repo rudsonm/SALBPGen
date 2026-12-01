@@ -5,14 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "salbpgen"
 version = "0.2.0"
-description = "Reproduction of SALBPGen, an instance generator for the Simple Assembly Line Balancing Problem"
+description = "Reproduction of SALBPGen (SALBP instance generator) and a feature-based NRP-S instance generator calibrated with TAWOS"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest"]
-app = ["streamlit>=1.35"]
+dev = ["pytest>=7.0"]
+app = ["streamlit>=1.35", "pandas>=2.0"]
+notebook = ["jupyter>=1.0", "pandas>=2.0"]
 
 [project.scripts]
 salbpgen = "salbpgen.cli:main"
