@@ -146,12 +146,21 @@ principalmente com T pequeno. Os valores reais ficam registrados no `.json`.
 - **`app/viewer.py`** é o visualizador Streamlit. Ele lista as instâncias de uma pasta com os
   parâmetros e desenha o grafo da instância selecionada: uma feature ou a instância inteira, com o
   caminho crítico em vermelho e os arcos entre features tracejados. Acima de 400 nós, pede
-  confirmação antes de desenhar.
+  confirmação antes de desenhar. A aba **Features** traz CP, CP/T, esforço, valor e demanda de cada
+  feature, e a aba **Clientes** traz os pedidos (peso W, importância) e a fração de pedidos nas
+  features controladas, que é o efeito de β (`critical_preference`). Na barra lateral escolhem-se o
+  horizonte T e o número de desenvolvedores da *execução* (não mudam a instância; mudam as colunas
+  CP>T, CP/T e θ = trabalho/(m·T)) e filtros por perfil, β e semente (prefixo do nome do arquivo e
+  `.json`).
 
 ```bash
 pip install -e ".[app]"
 streamlit run app/viewer.py -- instances     # a partir da raiz do repositório
 ```
+
+Para ver o conjunto final de 60 instâncias (`nrps{1..5}_b{1,2,4}_s{0..3}`), extraia os `.nrp` e
+`.json` numa pasta, por exemplo `instances/nrps`, e rode `streamlit run app/viewer.py --
+instances/nrps`.
 
 ## 7. Reprodutibilidade
 
